@@ -25,14 +25,19 @@ missing=0
 check_tool() {
     local tool=$1
     local package=$2
+    local alias=${3:-$tool}
     total=$((total + 1))
     
     if command -v "$tool" &> /dev/null; then
-        echo -e "${GREEN}${CHECK}${NC} ${tool}"
+        if [ "$tool" != "$alias" ]; then
+            echo -e "${GREEN}${CHECK}${NC} ${tool} ($alias)"
+        else
+            echo -e "${GREEN}${CHECK}${NC} ${alias}"
+        fi
         installed=$((installed + 1))
         return 0
     else
-        echo -e "${RED}${CROSS}${NC} ${tool} ${YELLOW}(install: ${package})${NC}"
+        echo -e "${RED}${CROSS}${NC} ${alias} ${YELLOW}(install: ${package})${NC}"
         missing=$((missing + 1))
         return 1
     fi
@@ -145,6 +150,7 @@ check_tool "screen" "screen"
 check_tool "tmux" "tmux"
 check_tool "ncdu" "ncdu"
 check_tool "bc" "bc"
+check_tool "wg" "wireguard" "wireguard"
 echo ""
 
 # DEVELOPMENT 

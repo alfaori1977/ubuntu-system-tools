@@ -114,7 +114,8 @@ apt install -y \
     tree \
     bc \
     time \
-    parallel
+    parallel \
+    wireguard
 
 
 # Install Node.js, npm, and yarn
